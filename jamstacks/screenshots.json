@@ -1,0 +1,22 @@
+{
+  "templateId": "next-fencing-rustic",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fullPage": false,
+  "captures": [
+    {
+      "mode": "light",
+      "sha256": "e00d00d57c9d63f687c72ace25b700b824ef3c16a650754654bcec935fa408e3",
+      "file": "jamstacks/home-light.jpg",
+      "bytes": 279072
+    },
+    {
+      "mode": "dark",
+      "sha256": "c0bd6284fd4aaff4750dd778f2cd94260d5e89213eb439e5fa1e4d59ac985494",
+      "file": "jamstacks/home-dark.jpg",
+      "bytes": 254448
+    }
+  ]
+}

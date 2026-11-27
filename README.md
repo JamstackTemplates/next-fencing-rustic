@@ -1,166 +1,122 @@
-# JamstackTemplates Next.js starter
+# Iron & Hawthorn Fencing
 
-The shared starter for Next.js templates in the `JamstackTemplates` organization. Its canonical home is
-`JamstackTemplates/template-next`, alongside the templates generated from it.
-It is not a gallery design or a published demo. Business content is sample content. No application code
-in a website created from this template depends on the starter checkout or the portal repository.
+A static Next.js website for a fictitious family fencing and gate builder in Ballarat. The Jamstacks
+gallery sample uses invented business details, projects and guide prices. Replace those details when
+adapting the design for a real business.
 
-## Build your website
+## Run locally
 
-Start in the checkout of the repository GitHub created from `JamstackTemplates/template-next`. All
-starter files are already present. Local development requires Node 24 or later and npm.
-
-To build a new site, fill in `plan/PLAN.md`, then tell the coding agent **`Implement plan/PLAN.md`**.
-In Claude Code, `/write-plan <business description>` drafts the brief for you. For a gallery template,
-pass the table row: `/write-plan next-type-style | Business | Description | Form purpose`.
-After reviewing the finished site, run `/cleanup-plan` or delete `plan/` and `.claude/skills/` by hand
-to remove all initial build instructions.
-
-To preview locally, run `npm ci` and `npm run dev` from the repository root.
-
-## Pages
-
-| Route | Purpose |
-| --- | --- |
-| `/` | Minimal content-driven home page and Organization JSON-LD |
-| `/contact/` | Hosted support form when configured; visible email alternative |
-| `/404.html` | Friendly static error page |
-
-## Make it yours
-
-| File | Owns |
-| --- | --- |
-| `content/business.ts` | Shared business name, contact details and starter sample copy |
-| `app/page.tsx`, `app/<route>/page.tsx` | Page composition and editable copy such as headings and calls to action |
-| `content/menu.ts` or `content/services.ts` (add when needed) | Industry-specific typed collections |
-| `site.config.json` | Public name, description, hostname, optional timeZone and Jamstacks integration |
-| `app/tailwind.input.css` | Theme tokens, utility mappings and small shared styles |
-| `components/site-header.tsx`, `site-footer.tsx` | Replaceable navigation and visual shell |
-| `lib/structured-data.ts` | Schema type/properties derived from real content |
-| `app/sitemap.ts` | Public routes; update when adding a page |
-
-Edit page copy in the route file, for example `<Hero.Heading>Seasonal flowers</Hero.Heading>`
-in `app/page.tsx` for the Home page. The backing
-component owns the styling and interactions. Use typed fields for data the site needs to look up or
-reuse. For example, change `business.email` to update Contact. Rename in `business.name` and
-`site.config.json.name`. Add a typed core-content file for frequent owner edits: a food menu should use
-the existing sections/items/price/availability model; changes such as sold out, seasonal or a new section
-should be data edits with actionable content tests. Do not add business content to configuration: the
-Jamstacks provisioner replaces that file wholesale, possibly adding `provisioningId`.
-
-## Appearance and optional local-business features
-
-The starter uses system fonts, neutral Tailwind v4 tokens and the published `jamstacks` package's
-ThemeProvider, ThemeScript and DarkModeToggle. No font download or font licence file is needed for
-system fonts. Each designed template chooses and documents self-hosted font packages and their licences.
-Utilities live in components; colours originate in CSS tokens with light, automatic-dark and explicit-dark
-values plus `@theme inline` mappings. Keep the hosted form's primary fill dark enough for white text.
-Keyboard focus, reduced motion and print styles are included. The footer credit is yours to keep,
-reword or remove.
-
-For a business with visiting hours, add address/directions/hours to typed content, set the IANA `timeZone`
-in site.config.json and use optional `GoogleMap`, `TimeZoneNote` and `OpenBadge` components. GoogleMap
-accepts an address and descriptive title; map helpers need no key. `OpenBadge` accepts seven
-`OpeningHours` records, uses the business zone and refreshes each minute in the browser; static/no-JS
-output is neutral. Same-day intervals only: overnight hours fail validation and need a tested extension
-before use. The baseline home page does not load a map or assert opening hours.
-
-## Public configuration
-
-```json
-{
-  "name": "Business name",
-  "description": "Public description",
-  "domain": "next-business-minimal.jamstacks.net",
-  "timeZone": "America/New_York",
-  "jamstacks": { "siteId": "", "cdnUrl": "https://cdn.jamstacks.net" }
-}
-```
-
-The starter itself leaves domain/timeZone unset. Gallery templates use their folder name plus
-`.jamstacks.net`; customers replace the demo domain with their own. Do not invent canonical URLs when
-the deployed address is unknown.
-
-| Environment variable | Public build-time meaning |
-| --- | --- |
-| `JAMSTACKS_SITE` | Website ID; blank retains file default, absent ID gives email fallback |
-| `NEXT_PUBLIC_JAMSTACKS_CDN_URL` | CDN asset base; default `https://cdn.jamstacks.net` |
-| `NEXT_PUBLIC_SITE_DOMAIN` | Hostname overriding config domain |
-| `SITE_TIME_ZONE` | IANA zone overriding config timeZone |
-| `PAGES_BASE_PATH` | Project path such as `/preview`; blank for custom domain/root |
-| `PAGES_BASE_URL` | Actual Pages origin and path; takes precedence for canonical URLs |
-| `JAMSTACKS_ALLOW_LOCAL_CDN` | Explicit localhost-only testing opt-in; disallowed in Actions |
-
-Copy .env.example to .env.local for Next.js local work. All listed values are public. Never add tokens,
-SMTP credentials or publishing keys. Newer dependencies should stay within reviewed majors; update
-package.json and package-lock.json together, then run the full checks.
-
-## Contact contract
-
-The real `<jamstacks-support-form>` host and one `{cdn}/sites/{siteId}/embed.js` bootstrap appear only
-on Contact when configured. Without a site ID there is no embed host/request. Email remains visible
-in either case. The hosted runtime owns name/email/message fields, validation, submission and results.
-Never register the element locally, substitute a form or intercept submission. Contact navigation uses
-full document loads via SiteLink because the runtime has no remount API. Copy must describe an enquiry,
-not a confirmed booking/order/payment; no attachments or extra input fields.
-
-For local Jamstacks development, configure an explicit local CDN URL and
-`JAMSTACKS_ALLOW_LOCAL_CDN=1`; remote builds reject localhost. A locally loaded component does not prove
-real message delivery. Test delivery separately against a configured site/backend.
-
-## Checks and preview
+Use Node 24 or later.
 
 ```sh
-npm run check
+npm ci
+npm run dev
+```
+
+For a production preview, run `npm run check` and then `npm start`. The check runs the tests,
+type checks and builds the static export into `out/`. The production build uses Next.js’s Webpack
+mode so CSS compilation also works in environments that block Turbopack’s local worker port.
+For development in that environment, use `npm run dev -- --webpack`.
+
+| Route | What visitors can do |
+| --- | --- |
+| `/` | Compare material starting prices, choose a fencing purpose and find the yard |
+| `/fences/` | Filter fence specifications, compare heights and guide prices, and find matching gates |
+| `/projects/` | Filter the installed fencing projects by material |
+| `/measure/` | See how a free on-site measure works and where the crew travels |
+| `/contact/` | Send a fencing enquiry or find the yard’s contact details and hours |
+| `/404.html` | Find a route back to the catalogue or contact the crew |
+
+## Edit the site
+
+| File | What to edit |
+| --- | --- |
+| `content/business.ts` | `name`, `wordmark`, home `tagline` and `introduction`, public `email` and `phone`, postal `address`, `landmark` coordinates and directions, `serviceTowns`, `hours`, `measureLeadDays` and enquiry guidance |
+| `content/fences.ts` | Fence specifications, materials and the fence pictured in each Home comparator bay |
+| `content/gates.ts` | Gate sizes, prices, availability, automation and compatible fence IDs |
+| `content/projects.ts` | Installed lengths, heights, town, fencing, gates and Home features |
+| `content/uses.ts` | Purpose labels and the Home chooser prompts |
+| `app/page.tsx`, `app/<route>/page.tsx`, `app/not-found.tsx` | Page headings, calls to action, walkthroughs, and advice and checklist copy in page order |
+| `site.config.json` | Public name, metadata description, domain, IANA time zone and Jamstacks configuration |
+| `app/tailwind.input.css`, `components/boundary-art.tsx` | Light and dark palettes, paper and timber textures, tape rules, section edges (`edge-palings`, `edge-gouge-top`, `edge-gouge-bottom`), background decorations (`decor-sky`, `decor-survey`) and original SVG illustrations |
+| `public/hero-gate-light.webp`, `public/hero-gate-dark.webp` | Paired linocut hero prints for light and dark mode. Replace both with wide WebP files of the same scene, crop and size; keep the left third calm so the headline stays readable. Update the description in `components/home-parts.tsx` if the scene changes. |
+| `app/icon.svg`, `public/og.png` | Branding-iron site icon and 1200 × 630 share image |
+
+Keep the configured name and `business.name` in sync when renaming the business. Rye
+(`@fontsource/rye`) and Bitter Variable (`@fontsource-variable/bitter`) are self-hosted. Both packages
+include their SIL Open Font License 1.1 text.
+
+### Common edits
+
+- **Guide prices.** Change `priceFromPerMetre` and `priceToPerMetre` on the fence in
+  `content/fences.ts`. Use whole AUD from 40 to 1000, with the lower price strictly below the
+  higher price. Home calculates each material’s start price from available fences and also shows
+  the price of its pictured fence while that fence is available. The catalogue and structured data
+  use the same prices. Gate prices in `content/gates.ts` are whole AUD per gate or set.
+- **Measure wait.** Change `business.measureLeadDays` to a nonnegative whole number of working days.
+  The lead-time stamp on Home and the introduction on Contact both update after rebuilding.
+- **Availability.** Set a fence or gate’s `available` to `false` to keep its listing visible with
+  “Not taking new orders”. Unavailable fences drop out of Home starting prices and receive
+  out-of-stock structured data.
+- **New project.** Add an entry at the top of `content/projects.ts`. Use a unique lower-case,
+  hyphenated ID. Copy an existing service town, fence ID and an offered height in millimetres.
+  Use corresponding gate IDs, or an empty array for a fence-only project. Specify a length
+  from 1 to 2000 metres, a year and a short job note. Keep exactly three featured entries.
+- **Yard hours.** In `content/business.ts`, set each local interval with `HH:MM` opening and closing
+  times. Omit both on closed days. All intervals begin and end on the same day. The live line runs
+  in the browser, uses the configured `Australia/Melbourne` zone and refreshes every minute.
+  The posted schedule works with JavaScript off. Both maps use the `coordinates` landmark pin.
+- **Page copy.** Edit the text inside named components in the relevant route, for example
+  `<SectionTitle>The fence line</SectionTitle>` on Home. Edit shared details and filterable data
+  in their owning content files. Run `npm run check` after edits for item-specific feedback.
+
+The fences and projects are present in the static export. With JavaScript, the filters update
+`?material=` and `?use=` for shareable selections and browser history. Without JavaScript the filter
+links jump to relevant sections and the full catalogue stays on the page.
+
+## Contact and public configuration
+
+`site.config.json` is the provisioner’s public configuration. Keep its existing shape.
+
+| Build variable | Meaning |
+| --- | --- |
+| `JAMSTACKS_SITE` | Public website ID. An empty resolved ID selects the email fallback |
+| `NEXT_PUBLIC_JAMSTACKS_CDN_URL` | Public CDN asset base, default `https://cdn.jamstacks.net` |
+| `NEXT_PUBLIC_SITE_DOMAIN` | Hostname override for the configured domain |
+| `SITE_TIME_ZONE` | Override for the configured IANA yard time zone |
+| `PAGES_BASE_PATH` | Project export path such as `/preview` |
+| `PAGES_BASE_URL` | Actual Pages origin and path for canonical URLs |
+| `JAMSTACKS_ALLOW_LOCAL_CDN` | Explicit localhost-only test setting, disallowed in Actions |
+
+See [.env.example](.env.example) for local settings. The hosted form renders only on Contact
+with a public Jamstacks site ID. Its runtime owns the name, email and message fields,
+submission and results. Email and phone appear whether the form is enabled or unavailable.
+Entering and leaving Contact uses full document loads. For project-path verification, build and
+serve with matching prefixes.
+
+```sh
 PAGES_BASE_PATH=/preview PAGES_BASE_URL=https://owner.github.io/preview npm run build
 npm start -- --base /preview --port 3000
 ```
 
-Tests cover config/provisioner compatibility, embed state, content rules, optional opening hours,
-and structured-data escaping. Typecheck uses Next's generated route types.
-When changing the Contact integration, base paths or canonical URLs, check the exported HTML and
-sitemap. Verify both configured and unconfigured Contact with the corresponding build settings.
-Test light/dark at desktop and mobile widths, keyboard navigation, unknown routes, repeated Contact
-navigation and any added browser interactions. Return to a normal build before capturing final assets.
+Check the form with a configured site ID and check the email fallback with the ID unset.
+An enquiry requests a reply to arrange a time. Actual delivery depends on the provisioned
+Jamstacks site and must be verified separately.
 
-## GitHub Pages deployment
+## GitHub Pages and gallery assets
 
-`.github/workflows/pages.yml` uses npm ci, tests, typecheck and static export. It preserves Jamstacks'
-`provisioning_id` dispatch input
-and correlated run name. It builds pull requests without deploying, and publishes main/manual runs.
-Configure Pages to use GitHub Actions. GitHub ignores a CNAME file for Actions deployments, so do not
-add public/CNAME; the custom domain is a repository setting. The workflow sets it before building
-when a `PAGES_ADMIN_TOKEN` secret is available (a fine-grained token with Administration and Pages
-write access to the repository, e.g. as an organisation secret). The domain is the `SITE_DOMAIN`
-variable, else site.config.json's `domain`, else `<repo-name>.jamstacks.net` for JamstackTemplates
-repositories. Once the domain is set and its certificate is issued, a later deploy also enforces HTTPS.
-Without the secret the step only prints a notice; set the custom domain and HTTPS in Settings → Pages.
-DNS is managed separately; for template demos the CNAME targets `jamstacktemplates.github.io`.
+The [Pages workflow](.github/workflows/pages.yml) runs tests, type checks and exports the site.
+It builds pull requests and publishes eligible main or manual runs. Set GitHub Pages to use
+GitHub Actions. The workflow retains the Jamstacks `provisioning_id` dispatch input and correlated
+run name. If the repository uses a custom domain, update the Pages domain and DNS settings. The domain
+itself comes from `SITE_DOMAIN` or `site.config.json`. HTTPS enforcement depends on the Pages
+certificate being ready.
 
-## Content Security Policy
+Restrictive host-level CSP must permit the site’s scripts, inline theme bootstrap, the configured
+Jamstacks CDN and the hosted form’s API origin. The map needs `frame-src https://www.google.com`.
 
-A host-level CSP must permit same-origin Next.js scripts/assets, the inline theme bootstrap (using an
-appropriate hash/nonce policy), the configured Jamstacks CDN scripts/assets and the published form's
-API connection origin. Derive actual directives from the deployed component. Optional maps require
-`frame-src https://www.google.com`. Apply CSP at the host; static export cannot set response headers
-through a running Next.js server. Do not put private credentials into CSP or relax policies blindly.
-
-## Publishing assets and structure
-
-`app/`, `components/`, `content/`, `lib/` and `types/` are the website. `scripts/` includes static
-preview and verification, `tests/` covers customer behavior, and `.github/` supplies deployment.
-`jamstacks/` is removable gallery-only source metadata. Ordinary builds, tests and Pages work after
-it is deleted. To publish a gallery template, create [its manifest](jamstacks/README.md) and capture
-genuine screenshots before running its separate publishing test:
-
-```sh
-node /home/mythz/src/mythz/jamstacks.net/tools/template-screenshots/capture.mjs \
-  --template /path/to/next-type-style --modes light,dark --executable /usr/bin/chromium
-node --test jamstacks/config.test.mjs
-```
-
-Before publication: replace neutral content and shell; validate industry data/schema and all links;
-choose licensed fonts; verify both themes/base-path/embed states; create a neutral 1200×630 public/og.png
-from the finished design and wire metadata; replace the icon; generate gallery captures and validate;
-confirm domain/Pages settings and HTTPS; remove `plan/` and `.claude/skills/` after review. The website must not import or
-link the planning folder. No stock screenshot or OG image is supplied as if it were final.
+The [gallery metadata and screenshots](jamstacks/README.md) are source-only and removable.
+For a gallery refresh, run a normal `npm run build`, then use the Jamstacks portal’s
+`tools/template-screenshots/capture.mjs` to capture the light and dark Home previews. Run
+`node --test jamstacks/config.test.mjs` separately. The customer export and Pages workflow work
+without `jamstacks/`. After review, `plan/` and `.claude/skills/` can be removed.

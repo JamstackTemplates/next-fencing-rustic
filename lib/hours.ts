@@ -11,6 +11,12 @@ export interface OpeningHours {
 }
 const clock = /^([01]\d|2[0-3]):[0-5]\d$/;
 const minutes = (value: string) => Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
+export function displayClock(value: string): string {
+  const hours = Number(value.slice(0, 2));
+  const minute = value.slice(3);
+  return `${hours % 12 || 12}:${minute} ${hours < 12 ? 'am' : 'pm'}`;
+}
+
 export function validateHours(hours: readonly OpeningHours[]): void {
   for (const day of DAYS) {
     const matches = hours.filter(entry => entry.day === day);
@@ -37,11 +43,11 @@ export function openingLabel(hours: readonly OpeningHours[], timeZone: string, n
   if (index < 0) return fallback;
   const current = Number(part('hour')) * 60 + Number(part('minute'));
   const today = hours.find(entry => entry.day === DAYS[index])!;
-  if (today.opens && today.closes && current >= minutes(today.opens) && current < minutes(today.closes)) return `Open now · until ${today.closes}`;
+  if (today.opens && today.closes && current >= minutes(today.opens) && current < minutes(today.closes)) return `Yard open until ${displayClock(today.closes)}`;
   for (let offset = 0; offset <= 7; offset++) {
     const day = DAYS[(index + offset) % 7];
     const entry = hours.find(value => value.day === day)!;
-    if (entry.opens && (offset > 0 || current < minutes(entry.opens))) return `Closed · opens ${offset === 0 ? 'today' : day} at ${entry.opens}`;
+    if (entry.opens && (offset > 0 || current < minutes(entry.opens))) return `Yard closed, opens ${offset === 0 ? 'today' : day} ${displayClock(entry.opens)}`;
   }
-  return 'Closed · see opening hours';
+  return 'Yard closed, see opening hours';
 }

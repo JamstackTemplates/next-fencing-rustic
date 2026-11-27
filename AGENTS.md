@@ -72,3 +72,16 @@ and Pages never import/read it. Keep site.config.json, the form and workflow out
 light/dark captures after a fresh normal build and run node --test jamstacks/config.test.mjs separately.
 Each new template needs its own business-led layout/fonts/art and OG image; do not ship the neutral
 starter as a final design. Remove `plan/` and `.claude/skills/` before publishing a gallery template once reviewed.
+
+## Iron & Hawthorn file ownership
+
+- `content/business.ts` owns contact, address, map pin, service towns, hours, measure wait and shared enquiry details.
+- `content/fences.ts`, `content/gates.ts`, `content/uses.ts` and `content/projects.ts` own the catalogue and its IDs.
+  `tests/content.test.ts` checks references, featured projects, availability and guide prices.
+- `app/page.tsx`, the four route `page.tsx` files and `app/not-found.tsx` own the route headings,
+  section copy and actions. The reusable illustrations live in `components/boundary-art.tsx`.
+  The home hero is a paired linocut print, `public/hero-gate-light.webp` and `public/hero-gate-dark.webp`,
+  checked by `tests/hero-art.test.mjs`; section edges and background decorations are CSS mask utilities
+  in `app/tailwind.input.css`.
+- `lib/metadata.ts` owns per-page metadata conventions and `lib/structured-data.ts` owns the business schema.
+  `app/icon.svg` and `public/og.png` are the customer site’s icon and share image.

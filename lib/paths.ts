@@ -12,9 +12,10 @@ export function asset(path: string): string {
 /** Ensure a site route ends with a trailing slash to match the static export layout. */
 export function route(path: string): string {
   if (!path.startsWith('/')) throw new Error(`Routes must start with "/": ${path}`);
-  const [pathname, hash] = path.split('#', 2);
-  const withSlash = pathname.endsWith('/') ? pathname : `${pathname}/`;
-  return hash ? `${withSlash}#${hash}` : withSlash;
+  const suffixStart = path.search(/[?#]/);
+  const pathname = suffixStart < 0 ? path : path.slice(0, suffixStart);
+  const suffix = path.slice(pathname.length);
+  return `${pathname.endsWith('/') ? pathname : `${pathname}/`}${suffix}`;
 }
 
 /** Full-document href for a site route, including the base path. */

@@ -1,0 +1,19 @@
+{
+  "name": "Iron & Hawthorn Fencing",
+  "description": "A linocut paddock-boundary theme for fencing contractors: a signature swing gate that opens onto the on-site measure enquiry, a fence-line comparator that runs from hardwood paling to steel palisade to frameless glass, guide prices per metre with a material and purpose filter, matching gates, installed projects as branded post tags, a four-step measure-day walkthrough, yard hours with an open-now line, map and a Jamstacks contact component for fencing and gate enquiries.",
+  "tech": "next",
+  "type": "fencing",
+  "style": "rustic",
+  "internal": false,
+  "components": [
+    "support-form"
+  ],
+  "configFile": "site.config.json",
+  "screenshots": {
+    "light": "jamstacks/home-light.jpg",
+    "dark": "jamstacks/home-dark.jpg",
+    "theme": {
+      "strategy": "media"
+    }
+  }
+}
