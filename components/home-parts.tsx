@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { business } from '../content/business';
+import { wordmark } from '../content/business';
 import { asset } from '../lib/paths';
 import { fences, materials, materialStartingPrice } from '../content/fences';
 import { uses } from '../content/uses';
@@ -28,13 +28,13 @@ export function SprigWatermark({ className = '' }: { className?: string }) {
 }
 
 export function HeroWordmark() {
-  return <p className="hero-wordmark mb-3 font-display text-[clamp(1.6rem,4.2vw,3.1rem)] leading-tight text-accent-ink sm:mb-4">{business.wordmark}</p>;
+  return <p className="hero-wordmark mb-3 wrap-anywhere font-display text-[clamp(1.6rem,4.2vw,3.1rem)] leading-tight text-accent-ink sm:mb-4"><span className="min-w-0">{wordmark}</span></p>;
 }
 export function HeroLocation({ children }: { children: ReactNode }) {
   return <p className="stamp mb-2 text-muted">{children}</p>;
 }
 export function HeroHeadline({ children }: { children: ReactNode }) {
-  return <h1 className="hero-title max-w-[12ch] text-wrap-normal">{children}</h1>;
+  return <h1 className="hero-title max-w-[12ch] wrap-anywhere text-wrap-normal">{children}</h1>;
 }
 export function HeroIntroduction({ children }: { children: ReactNode }) {
   return <p className="hero-intro mt-4 max-w-[40ch] text-base leading-snug text-ink sm:mt-5 sm:text-lg">{children}</p>;

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
+import { addressLines, enquiries, headline, introduction, postalAddress, publicEmail, publicPhone, serviceArea, serviceTowns, yardHours, yardMapQuery } from '../content/business.ts';
 import { fences, materials, materialStartingPrice, type Fence } from '../content/fences.ts';
 import { gates, type Gate } from '../content/gates.ts';
 import { projects, type Project } from '../content/projects.ts';
@@ -75,7 +75,7 @@ function validateProjects(items: readonly Project[], catalogue = fences, matchin
     const id = `project "${project.id}"`;
     required(project.title, `${id}.title`);
     required(project.note, `${id}.note`);
-    assert.ok(business.serviceTowns.includes(project.town), `${id}.town: ${project.town} is outside the listed service area`);
+    if (project.town !== undefined) required(project.town, `${id}.town`);
     assert.ok(wholeBetween(project.year, 1900, 9999), `${id}.year: valid four-digit year required`);
     assert.ok(Number.isFinite(project.lengthM) && project.lengthM >= 1 && project.lengthM <= 2000, `${id}.lengthM: expected 1 to 2000 m`);
     assert.equal(typeof project.featured, 'boolean', `${id}.featured: expected true or false`);
@@ -93,17 +93,25 @@ function validateProjects(items: readonly Project[], catalogue = fences, matchin
 }
 
 test('business details and catalogue collections satisfy the owner editing contract', () => {
-  for (const key of ['name', 'wordmark', 'tagline', 'introduction', 'email', 'phone', 'landmark', 'directions'] as const) required(business[key], `business.${key}`);
-  for (const [key, value] of Object.entries(business.address)) required(value, `business.address.${key}`);
-  assert.match(business.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'business.email: valid public email required');
-  assert.ok(wholeBetween(business.measureLeadDays, 0, Number.MAX_SAFE_INTEGER), 'business.measureLeadDays: expected nonnegative whole working days');
-  assert.ok(Math.abs(business.coordinates.latitude) <= 90 && Math.abs(business.coordinates.longitude) <= 180, 'business.coordinates: valid map pin required');
-  assert.ok(business.serviceTowns.length > 0 && new Set(business.serviceTowns).size === business.serviceTowns.length, 'business.serviceTowns: add distinct towns');
-  for (const town of business.serviceTowns) required(town, 'business.serviceTowns');
-  required(business.enquiries.introduction, 'business.enquiries.introduction');
-  assert.ok(business.enquiries.usefulToInclude.length, 'business.enquiries.usefulToInclude: add message guidance');
-  for (const tip of business.enquiries.usefulToInclude) required(tip, 'business.enquiries.usefulToInclude');
-  validateHours(business.hours);
+  required(headline, 'headline');
+  required(introduction, 'introduction');
+  assert.match(publicEmail, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'publicEmail: valid public email required');
+  if (publicPhone) assert.match(publicPhone, /^\+?[0-9(). -]{5,32}$/, 'publicPhone: valid public phone required');
+  if (addressLines) {
+    assert.equal(addressLines.split('\n').length, 5, 'addressLines: use five lines');
+    assert.ok(postalAddress, 'addressLines: street address required');
+    required(postalAddress.addressLocality, 'addressLocality');
+    assert.match(postalAddress.addressCountry, /^[A-Z]{2}$/, 'addressCountry: use a two-letter country code');
+    required(yardMapQuery, 'yardMapQuery');
+  } else {
+    assert.equal(yardMapQuery, '');
+  }
+  assert.equal(new Set(serviceTowns).size, serviceTowns.length, 'serviceTowns: use distinct towns');
+  for (const town of serviceTowns) required(town, 'serviceTowns');
+  required(enquiries.introduction, 'enquiries.introduction');
+  assert.ok(enquiries.usefulToInclude.length, 'enquiries.usefulToInclude: add message guidance');
+  for (const tip of enquiries.usefulToInclude) required(tip, 'enquiries.usefulToInclude');
+  if (yardHours.length) validateHours(yardHours);
   uniqueIds(uses, 'purpose');
   for (const { id, label, question } of uses) {
     required(label, `purpose "${id}".label`);
@@ -128,7 +136,7 @@ const gateFixture: Gate = {
   priceFrom: 780, pairsWith: [poolFixture.id], available: true, automationReady: false,
 };
 const projectFixture: Project = {
-  id: 'sample-boundary', title: 'Sample boundary', town: business.serviceTowns[0], year: 2026,
+  id: 'sample-boundary', title: 'Sample boundary', year: 2026,
   fenceId: timberFixture.id, gateIds: [], lengthM: 46, heightMm: 1800, featured: true,
   note: 'A capped paling run.',
 };
@@ -151,7 +159,7 @@ test('fence, gate and project validation reports the affected ID', () => {
   assert.throws(() => validateFences([{ ...poolFixture, heightsMm: [1199] }]), /sample-pool.*1200 mm/);
   assert.throws(() => validateGate({ ...gateFixture, pairsWith: ['missing'] }), /sample-pool-gate.*unknown fence/);
   assert.throws(() => validateGate({ ...gateFixture, pairsWith: [timberFixture.id] }), /sample-pool-gate.*cannot pair/);
-  assert.throws(() => validateProject({ ...projectFixture, town: 'Outside the listed area' }), /sample-boundary.*service area/);
+  assert.throws(() => validateProject({ ...projectFixture, town: ' ' }), /sample-boundary.*town/);
   assert.throws(() => validateProject({ ...projectFixture, heightMm: 1111 }), /sample-boundary.*1111 mm/);
   assert.throws(() => validateProject({ ...projectFixture, fenceId: 'missing' }), /sample-boundary.*unknown fence/);
   assert.throws(() => validateProject({ ...projectFixture, gateIds: ['missing'] }), /sample-boundary.*unknown gate/);
@@ -169,8 +177,10 @@ test('material starting prices react to price changes and ignore unavailable ite
 test('schema tracks the catalogue, schedule and towns, and inline JSON-LD escapes closing script content', () => {
   const data = businessStructuredData();
   assert.equal(data['@type'], 'HomeAndConstructionBusiness');
-  assert.deepEqual(data.areaServed.map(area => area.name), business.serviceTowns);
-  assert.equal(data.openingHoursSpecification.length, business.hours.filter(day => day.opens).length);
+  assert.deepEqual(data.areaServed, serviceArea ? serviceTowns.length ? serviceTowns.map(name => ({ '@type': 'City', name })) : serviceArea : undefined);
+  assert.equal(data.openingHoursSpecification?.length ?? 0, yardHours.filter(day => day.opens).length);
+  assert.equal(data.telephone, publicPhone || undefined);
+  assert.deepEqual(data.address, postalAddress ? { '@type': 'PostalAddress', ...postalAddress } : undefined);
   assert.deepEqual(data.makesOffer.map(offer => offer.priceSpecification.minPrice), fences.map(fence => fence.priceFromPerMetre));
 
   const value = { name: '</script><script>alert(1)</script>', text: '< & >' };

@@ -31,7 +31,7 @@ For development in that environment, use `npm run dev -- --webpack`.
 
 | File | What to edit |
 | --- | --- |
-| `content/business.ts` | `name`, `wordmark`, home `tagline` and `introduction`, public `email` and `phone`, postal `address`, `landmark` coordinates and directions, `serviceTowns`, `hours`, `measureLeadDays` and enquiry guidance |
+| `content/business.ts` | Homepage `headline` and `introduction`, `publicEmail`, `publicPhone`, `addressLines`, `serviceArea`, `openingSchedule`, `measureLead` and enquiry guidance |
 | `content/fences.ts` | Fence specifications, materials and the fence pictured in each Home comparator bay |
 | `content/gates.ts` | Gate sizes, prices, availability, automation and compatible fence IDs |
 | `content/projects.ts` | Installed lengths, heights, town, fencing, gates and Home features |
@@ -40,9 +40,9 @@ For development in that environment, use `npm run dev -- --webpack`.
 | `site.config.json` | Public name, metadata description, domain, IANA time zone and Jamstacks configuration |
 | `app/tailwind.input.css`, `components/boundary-art.tsx` | Light and dark palettes, paper and timber textures, tape rules, section edges (`edge-palings`, `edge-gouge-top`, `edge-gouge-bottom`), background decorations (`decor-sky`, `decor-survey`) and original SVG illustrations |
 | `public/hero-gate-light.webp`, `public/hero-gate-dark.webp` | Paired linocut hero prints for light and dark mode. Replace both with wide WebP files of the same scene, crop and size; keep the left third calm so the headline stays readable. Update the description in `components/home-parts.tsx` if the scene changes. |
-| `app/icon.svg`, `public/og.png` | Branding-iron site icon and 1200 × 630 share image |
+| `app/icon.svg` | Branding-iron site icon. The light hero print also serves as the share image. |
 
-Keep the configured name and `business.name` in sync when renaming the business. Rye
+The wordmark comes from the configured name. Rye
 (`@fontsource/rye`) and Bitter Variable (`@fontsource-variable/bitter`) are self-hosted. Both packages
 include their SIL Open Font License 1.1 text.
 
@@ -53,19 +53,20 @@ include their SIL Open Font License 1.1 text.
   higher price. Home calculates each material’s start price from available fences and also shows
   the price of its pictured fence while that fence is available. The catalogue and structured data
   use the same prices. Gate prices in `content/gates.ts` are whole AUD per gate or set.
-- **Measure wait.** Change `business.measureLeadDays` to a nonnegative whole number of working days.
-  The lead-time stamp on Home and the introduction on Contact both update after rebuilding.
+- **Measure wait.** Change `measureLead` to the sentence you want customers to see on Home and Contact.
 - **Availability.** Set a fence or gate’s `available` to `false` to keep its listing visible with
   “Not taking new orders”. Unavailable fences drop out of Home starting prices and receive
   out-of-stock structured data.
 - **New project.** Add an entry at the top of `content/projects.ts`. Use a unique lower-case,
-  hyphenated ID. Copy an existing service town, fence ID and an offered height in millimetres.
+  hyphenated ID. Add the town if you want to publish it, a fence ID and an offered height in millimetres.
   Use corresponding gate IDs, or an empty array for a fence-only project. Specify a length
   from 1 to 2000 metres, a year and a short job note. Keep exactly three featured entries.
-- **Yard hours.** In `content/business.ts`, set each local interval with `HH:MM` opening and closing
-  times. Omit both on closed days. All intervals begin and end on the same day. The live line runs
-  in the browser, uses the configured `Australia/Melbourne` zone and refreshes every minute.
-  The posted schedule works with JavaScript off. Both maps use the `coordinates` landmark pin.
+- **Yard hours.** In `content/business.ts`, use local intervals such as `Mo-Fr 07:00–16:30; Sa 08:00–12:00`.
+  Omit closed days. The live line uses the configured time zone and refreshes every minute. The posted
+  schedule works with JavaScript off.
+- **Yard address.** Set `addressLines` in street, town, region, postcode and country order, separated by `\n`.
+  Keep the region or postcode line empty when it does not apply. Use an empty string to hide the address
+  and maps. When editing the demo by hand, clear the sample `demoMapPin` and `yardDirections`.
 - **Page copy.** Edit the text inside named components in the relevant route, for example
   `<SectionTitle>The fence line</SectionTitle>` on Home. Edit shared details and filterable data
   in their owning content files. Run `npm run check` after edits for item-specific feedback.
@@ -90,7 +91,7 @@ links jump to relevant sections and the full catalogue stays on the page.
 
 See [.env.example](.env.example) for local settings. The hosted form renders only on Contact
 with a public Jamstacks site ID. Its runtime owns the name, email and message fields,
-submission and results. Email and phone appear whether the form is enabled or unavailable.
+submission and results. Email and any configured phone number appear whether the form is enabled or unavailable.
 Entering and leaving Contact uses full document loads. For project-path verification, build and
 serve with matching prefixes.
 

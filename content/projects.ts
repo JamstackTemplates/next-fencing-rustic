@@ -2,8 +2,8 @@ export interface Project {
   /** Stable URL-safe ID. Add the latest installation at the top of the list. */
   id: string;
   title: string;
-  /** Must match a town in business.serviceTowns. */
-  town: string;
+  /** Optional installation location. */
+  town?: string;
   year: number;
   fenceId: string;
   /** References gate IDs in gates.ts. An empty list indicates no gate. */

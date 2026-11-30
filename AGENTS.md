@@ -23,8 +23,8 @@ components. Put headings, calls to action, labels and captions in page order. Ba
 own the semantic markup, Tailwind styles, accessibility and behavior. Keep typed data in `content/`
 for values the site reads programmatically, including contact details and structured collections.
 Document fields and validate IDs, required
-fields, prices, availability and references with item-specific failures. Rename in content and
-site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
+fields, prices, availability and references with item-specific failures. Rename in `site.config.json`.
+Keep the provisioner's config shape: name, description, domain, optional timeZone,
 jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
 illustrations and palette rather than adding unrelated assets.
 
@@ -75,7 +75,9 @@ starter as a final design. Remove `plan/` and `.claude/skills/` before publishin
 
 ## Iron & Hawthorn file ownership
 
-- `content/business.ts` owns contact, address, map pin, service towns, hours, measure wait and shared enquiry details.
+- `content/business.ts` owns the setup literals for the homepage headline and introduction, contact details,
+  service area, postal address, opening schedule and measure availability. The name, description and time zone
+  live in `site.config.json`. Refresh the reviewed hashes in `jamstacks/setup.json` after editing setup literals.
 - `content/fences.ts`, `content/gates.ts`, `content/uses.ts` and `content/projects.ts` own the catalogue and its IDs.
   `tests/content.test.ts` checks references, featured projects, availability and guide prices.
 - `app/page.tsx`, the four route `page.tsx` files and `app/not-found.tsx` own the route headings,
@@ -84,4 +86,4 @@ starter as a final design. Remove `plan/` and `.claude/skills/` before publishin
   checked by `tests/hero-art.test.mjs`; section edges and background decorations are CSS mask utilities
   in `app/tailwind.input.css`.
 - `lib/metadata.ts` owns per-page metadata conventions and `lib/structured-data.ts` owns the business schema.
-  `app/icon.svg` and `public/og.png` are the customer site’s icon and share image.
+  `app/icon.svg` is the site icon and `public/hero-gate-light.webp` also serves as the share image.

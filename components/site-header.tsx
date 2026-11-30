@@ -1,5 +1,6 @@
 import { DarkModeToggle } from 'jamstacks';
-import { business } from '../content/business';
+import { wordmark } from '../content/business';
+import { site } from '../lib/site';
 import { BrandIron } from './boundary-art';
 import { MobileMenu } from './mobile-menu';
 import { SiteLink } from './site-link';
@@ -25,14 +26,14 @@ function MainNav({ mobile = false }: { mobile?: boolean }) {
 export function SiteHeader() {
   return <header className="site-header">
     <div className="wrap flex min-h-16 items-center justify-between gap-4 lg:min-h-22">
-      <SiteLink href="/" className="flex shrink-0 items-center gap-3 hover:no-underline" aria-label={`${business.name} home`}>
-        <BrandIron className="size-10 text-accent-ink lg:size-12"/>
-        <span className="hidden lg:block">
-          <span className="block font-display text-[1.32rem] leading-tight">{business.wordmark}</span>
+      <SiteLink href="/" className="flex min-w-0 items-center gap-3 hover:no-underline" aria-label={`${site.name} home`}>
+        <BrandIron className="size-10 shrink-0 text-accent-ink lg:size-12"/>
+        <span className="hidden min-w-0 py-2 lg:block">
+          <span className="block wrap-anywhere font-display text-[1.32rem] leading-tight">{wordmark}</span>
           <span className="stamp block text-[.7rem] text-muted">Fencing & gates</span>
         </span>
       </SiteLink>
-      <div className="flex items-center gap-3 lg:gap-5">
+      <div className="flex shrink-0 items-center gap-3 lg:gap-5">
         <MainNav/>
         <div className="nav-toggle"><DarkModeToggle /></div>
         <MobileMenu><MainNav mobile /></MobileMenu>

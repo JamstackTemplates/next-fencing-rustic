@@ -1,4 +1,4 @@
-import { business } from '../content/business';
+import { headline, introduction, publicPhone, serviceArea, serviceAreaNote, yardAddress, yardHours } from '../content/business';
 import { projects } from '../content/projects';
 import { HawthornSprig, Hedge, TapeRule } from '../components/boundary-art';
 import { guidePriceNote } from '../components/fence-catalog';
@@ -15,10 +15,10 @@ export const metadata = pageMetadata('/');
 export default function HomePage() {
   return <>
     <Hero lead={<MeasureLead/>}>
-      <HeroLocation>Fencing &amp; gates · Ballarat</HeroLocation>
+      <HeroLocation>Fencing &amp; gates{serviceArea && ` · ${serviceArea}`}</HeroLocation>
       <HeroWordmark/>
-      <HeroHeadline>{business.tagline}</HeroHeadline>
-      <HeroIntroduction>{business.introduction}</HeroIntroduction>
+      <HeroHeadline>{headline}</HeroHeadline>
+      <HeroIntroduction>{introduction}</HeroIntroduction>
       <HeroActions>
         <MeasureAction>Request an on-site measure</MeasureAction>
         <QuietLink href="/fences/">Compare fences</QuietLink>
@@ -74,21 +74,22 @@ export default function HomePage() {
       </div>
     </section>
 
-    <section className="iron-band mt-7">
+    {(yardAddress || publicPhone || yardHours.length > 0 || serviceArea) && <section className="iron-band mt-7">
       <Hedge className="hedge-edge"/>
       <div className="wrap grid gap-7 py-12 lg:grid-cols-[1fr_.98fr_1.15fr] lg:gap-11 lg:py-16">
-        <div>
-          <SectionTitle>Come by the yard</SectionTitle>
-          <div className="mt-4"><YardAddress/></div>
-          <p className="mt-3"><Phone/></p>
-        </div>
-        <div className="self-start"><h3 className="stamp mb-2">Yard &amp; office hours</h3><YardHours/></div>
-        <div>
-          <h3 className="stamp mb-2">Ballarat &amp; up to {business.serviceRadiusKm} km out</h3>
+        {(yardAddress || publicPhone) && <div>
+          <SectionTitle>{yardAddress ? 'Come by the yard' : 'Call the crew'}</SectionTitle>
+          {yardAddress && <div className="mt-4"><YardAddress/></div>}
+          {publicPhone && <p className="mt-3"><Phone/></p>}
+        </div>}
+        {yardHours.length > 0 && <div className="self-start"><h3 className="stamp mb-2">Yard &amp; office hours</h3><YardHours/></div>}
+        {serviceArea && <div>
+          <h3 className="stamp mb-2">{serviceArea}</h3>
+          {serviceAreaNote && <p className="mb-2 text-sm">{serviceAreaNote}</p>}
           <Towns band/>
-        </div>
+        </div>}
       </div>
-    </section>
+    </section>}
 
     <ClosingGate>
       <SectionTitle>Walk the boundary with us</SectionTitle>

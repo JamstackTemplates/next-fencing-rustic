@@ -13,7 +13,7 @@ export function ProjectTag({ project, summary = false }: { project: Project; sum
       <span className="tag-bolt" aria-hidden="true"/>
       <BrandIron className="size-8 text-muted"/>
     </div>
-    <p className="stamp text-muted">{project.town} · {project.year}</p>
+    <p className="stamp text-muted">{project.town && `${project.town} · `}{project.year}</p>
     <h3 className="my-2 font-display text-[clamp(1.25rem,2.35vw,2rem)] leading-tight">
       {summary ? <SiteLink href={`/projects/#project-${project.id}`}>{project.title}</SiteLink> : project.title}
     </h3>

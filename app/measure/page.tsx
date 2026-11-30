@@ -1,4 +1,4 @@
-import { business } from '../../content/business';
+import { serviceArea, serviceAreaNote, serviceTowns, yardAddress } from '../../content/business';
 import { StepArt } from '../../components/boundary-art';
 import { MeasureDay, MeasureStep } from '../../components/measure-day';
 import { PageHead, PageIntro, PageLabel, PageTitle } from '../../components/page-head';
@@ -13,7 +13,7 @@ export default function MeasurePage() {
     <PageHead art={<><StepArt kind="ute"/><StepArt kind="line"/></>}>
       <PageLabel>From kerb to quote</PageLabel>
       <PageTitle>On-site measure</PageTitle>
-      <PageIntro>It’s a free visit, Monday to Saturday. The crew that quotes the fence walks the line with you and looks at what will work on the site.</PageIntro>
+      <PageIntro>The crew that quotes the fence walks the line with you and looks at what will work on the site. The visit is free.</PageIntro>
       <div className="mt-6"><MeasureAction>Request an on-site measure</MeasureAction></div>
     </PageHead>
     <section className="decor-survey"><div className="wrap section-space grid gap-8 lg:grid-cols-[1.35fr_.8fr] lg:gap-14">
@@ -45,16 +45,17 @@ export default function MeasurePage() {
         </aside>
       </div>
     </div></section>
-    <section className="edge-palings bg-sunk">
-      <div className="wrap grid items-start gap-7 py-12 md:grid-cols-[.8fr_1.2fr] md:gap-10 md:py-16">
-        <div>
+    {(serviceArea || yardAddress) && <section className="edge-palings bg-sunk">
+      <div className={`wrap grid items-start gap-7 py-12 md:gap-10 md:py-16${serviceArea && yardAddress ? ' md:grid-cols-[.8fr_1.2fr]' : ''}`}>
+        {serviceArea && <div>
           <SectionTitle>Where we measure</SectionTitle>
-          <SectionIntro>Ballarat and up to {business.serviceRadiusKm} km out across the Central Highlands.</SectionIntro>
-          <div className="mt-5"><Towns/></div>
-        </div>
+          <SectionIntro>{serviceArea}{serviceAreaNote && ` · ${serviceAreaNote}`}</SectionIntro>
+          {serviceTowns.length > 0 && <div className="mt-5"><Towns/></div>}
+        </div>}
+        {!serviceArea && <SectionTitle>Find the display yard</SectionTitle>}
         <YardMap/>
       </div>
-    </section>
+    </section>}
     <ClosingGate>
       <SectionTitle>Ready to walk the line?</SectionTitle>
       <SectionIntro>Send us the town and a few days that suit. We’ll reply to arrange a time.</SectionIntro>

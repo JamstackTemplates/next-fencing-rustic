@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { HawthornSprig, SwingGate } from './boundary-art';
 import { SiteLink } from './site-link';
-import { business } from '../content/business';
+import { measureLead } from '../content/business';
 
 export function MeasureAction({ children }: { children: ReactNode }) {
   return <SiteLink href="/contact/" className="button measure-action">{children}</SiteLink>;
@@ -16,7 +16,7 @@ export function TextLink({ href, children }: { href: string; children: ReactNode
 }
 
 export function MeasureLead() {
-  return <>Measures are currently running about {business.measureLeadDays} working {business.measureLeadDays === 1 ? 'day' : 'days'} out.</>;
+  return <>{measureLead || 'Request a free on-site measure.'}</>;
 }
 
 export function SectionTitle({ children }: { children: ReactNode }) {

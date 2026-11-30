@@ -6,7 +6,7 @@ import { ProjectHeadTags, ProjectTag } from '../../components/project-tag';
 import { ClosingGate, MeasureAction, SectionIntro, SectionTitle, SprigItem, SprigList } from '../../components/section-parts';
 import { pageMetadata } from '../../lib/metadata';
 
-export const metadata = pageMetadata('/projects/', 'Installed projects', 'See installed timber, steel and pool fences around Ballarat and the Central Highlands, with dimensions and matching gates.');
+export const metadata = pageMetadata('/projects/', 'Installed projects', 'See installed timber, steel and pool fences, with dimensions and matching gates.');
 
 export default function ProjectsPage() {
   const installed = projects.map(project => ({ project, material: fences.find(fence => fence.id === project.fenceId)!.material }));
@@ -14,7 +14,7 @@ export default function ProjectsPage() {
     <PageHead art={<ProjectHeadTags/>}>
       <PageLabel>From the job sheets</PageLabel>
       <PageTitle>Installed projects</PageTitle>
-      <PageIntro>Walk a few finished lines around the Central Highlands, from a stepped lakeside boundary to a 640 metre paddock re-fence.</PageIntro>
+      <PageIntro>Walk a few finished lines, from a stepped lakeside boundary to a 640 metre paddock re-fence.</PageIntro>
     </PageHead>
     <CatalogFilter>
       <div className="wrap py-12 md:py-16">

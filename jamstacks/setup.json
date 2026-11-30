@@ -1,0 +1,600 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Website title",
+        "maxLength": 100
+      },
+      "description": {
+        "type": "string",
+        "title": "Search description",
+        "maxLength": 300,
+        "description": "Used in search and link previews.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 500,
+        "description": "Describe the fencing and gate work customers can ask you about.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        }
+      },
+      "serviceArea": {
+        "type": "string",
+        "title": "Service area",
+        "maxLength": 100,
+        "description": "The towns, city or region where you work."
+      },
+      "address": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Display yard address",
+        "description": "Shown on the public website and used for Google Maps.",
+        "additionalProperties": false,
+        "properties": {
+          "streetAddress": {
+            "type": "string",
+            "title": "Street address",
+            "maxLength": 150,
+            "ui": {
+              "autocomplete": "street-address"
+            }
+          },
+          "addressLocality": {
+            "type": "string",
+            "title": "Town or city",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level2"
+            }
+          },
+          "addressRegion": {
+            "type": "string",
+            "title": "Region",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level1"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "Postcode",
+            "maxLength": 30,
+            "ui": {
+              "autocomplete": "postal-code"
+            }
+          },
+          "addressCountry": {
+            "type": "string",
+            "title": "Country code",
+            "maxLength": 2,
+            "format": "country-code",
+            "ui": {
+              "autocomplete": "country",
+              "placeholder": "AU"
+            }
+          }
+        },
+        "required": [
+          "streetAddress",
+          "addressLocality",
+          "addressCountry"
+        ]
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Yard and office hours",
+        "description": "Use 24-hour times such as 09:00–17:00. Leave a day blank if you’re closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          }
+        }
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      },
+      "measureLead": {
+        "type": "string",
+        "title": "On-site measure availability",
+        "maxLength": 120,
+        "description": "A short note about when customers can expect a site visit."
+      }
+    }
+  },
+  "files": {
+    "app/fences/page.tsx": "e84d1603a052c8ef5229e55383862f0bdd525edc66d20e8139e726e48159a432",
+    "app/measure/page.tsx": "673fafbf4b9f7adf20a309d92f2c1ca13f5744ae49bb2af0faddc78840491d10",
+    "components/site-footer.tsx": "f4aa65f284b672e1608d89131ffaf0ee56758e4c5da81408f905cb5f663b48f3",
+    "content/business.ts": "a25ff5511dfbb4c14b7027c30a63a5805bd746d9ded7e5be0d833a0142b80380",
+    "content/projects.ts": "0e17af32485ba9b14b0cc7105a2d34384fc8ebab35437ffb25059a40288e5ffc",
+    "site.config.json": "c89df106a7e23f1dae12a792a55ea40c5b651def37f104a000a9168db408e8b9"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"Good fences, built to outlast the hawthorn.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"Hardwood, steel and pool fencing with gates to match, measured on your boundary and built by the same crew that quotes it.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"measure@ironandhawthorn.example\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"(03) 5550 4821\"",
+      "format": "tsValue"
+    },
+    "serviceArea": {
+      "file": "content/business.ts",
+      "find": "\"Ballarat and the Central Highlands\"",
+      "format": "tsValue"
+    },
+    "address": {
+      "file": "content/business.ts",
+      "find": "\"27 Forge Lane\\nWendouree\\nVIC\\n3355\\nAU\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "(?<street>[^\\n]+)\\n(?<locality>[^\\n]+)\\n(?<region>[^\\n]*)\\n(?<postcode>[^\\n]*)\\n(?<country>[A-Z]{2})",
+        "fields": {
+          "streetAddress": "street",
+          "addressLocality": "locality",
+          "addressRegion": "region",
+          "postalCode": "postcode",
+          "addressCountry": "country"
+        }
+      },
+      "project": {
+        "unlessEmpty": [
+          "address.streetAddress"
+        ],
+        "parts": [
+          {
+            "fields": [
+              "address.streetAddress"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressLocality"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressRegion"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.postalCode"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressCountry"
+            ]
+          }
+        ]
+      }
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Mo-Fr 07:00–16:30; Sa 08:00–12:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Mo-Fr (?<weekday>[^;]+); Sa (?<saturday>[^;]+)",
+        "fields": {
+          "monday": "weekday",
+          "tuesday": "weekday",
+          "wednesday": "weekday",
+          "thursday": "weekday",
+          "friday": "weekday",
+          "saturday": "saturday"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    },
+    "measureLead": {
+      "file": "content/business.ts",
+      "find": "\"Measures are currently running about 6 working days out.\"",
+      "format": "tsValue"
+    }
+  },
+  "textReplacements": [
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "\"Two minutes west of Lake Wendouree.\"",
+      "format": "tsValue",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "\"-37.553,143.829\"",
+      "format": "tsValue",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "content/business.ts",
+      "find": "\"Up to 60 km from Ballarat.\"",
+      "format": "tsValue",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "content/business.ts",
+      "find": "export const serviceTowns: readonly string[] = ['Ballarat', 'Wendouree', 'Buninyong', 'Creswick', 'Clunes', 'Daylesford', 'Smythesdale', 'Beaufort', 'Bacchus Marsh'];",
+      "replace": "export const serviceTowns: readonly string[] = [];"
+    },
+    {
+      "whenChanged": [
+        "name",
+        "description",
+        "headline",
+        "introduction",
+        "email",
+        "phone",
+        "serviceArea",
+        "address",
+        "hours",
+        "timeZone",
+        "measureLead"
+      ],
+      "file": "components/site-footer.tsx",
+      "find": "    <div className=\"wrap border-t border-(--band-line) py-4 text-sm text-(--band-muted)\">Iron &amp; Hawthorn is a fictitious business for the Jamstacks gallery.</div>\n",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "app/measure/page.tsx",
+      "find": "          <SectionIntro>Under Victoria’s Fences Act 1968, neighbours usually share the cost of a sufficient dividing fence. We can quote both owners. The agreement is between neighbours.</SectionIntro>",
+      "replace": "          <SectionIntro>Talk with your neighbour early about the boundary and how you’ll share the cost. We can prepare a written quote for both owners.</SectionIntro>"
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "app/measure/page.tsx",
+      "find": "          <p className=\"mt-3\"><a className=\"text-link\" href=\"https://www.legislation.vic.gov.au/in-force/acts/fences-act-1968\">Fences Act 1968 (Vic)</a></p>\n",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "app/fences/page.tsx",
+      "find": "          <SectionIntro>Our pool barriers are built to suit AS 1926.1. The property owner’s registered inspector checks the barrier against the applicable standard and issues the compliance certificate.</SectionIntro>",
+      "replace": "          <SectionIntro>Ask your local building authority which pool barrier rules and inspections apply to your property.</SectionIntro>"
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "app/fences/page.tsx",
+      "find": "          <p className=\"mt-2\"><a className=\"text-link\" href=\"https://www.bpc.vic.gov.au/home-owners/home-renovation-and-building-essentials/swimming-pools-and-spas/pool-and-spa-inspections-and-compliance\">Victorian pool inspection guidance</a></p>\n",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "content/projects.ts",
+      "find": "town: 'Wendouree', ",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "content/projects.ts",
+      "find": "id: 'lake-wendouree-paling'",
+      "replace": "id: 'lakeside-paling'"
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "content/projects.ts",
+      "find": "town: 'Buninyong', ",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "content/projects.ts",
+      "find": "id: 'buninyong-palisade'",
+      "replace": "id: 'heritage-palisade'"
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "content/projects.ts",
+      "find": "town: 'Creswick', ",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "content/projects.ts",
+      "find": "id: 'creswick-glass'",
+      "replace": "id: 'family-pool-glass'"
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "content/projects.ts",
+      "find": "town: 'Clunes', ",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "content/projects.ts",
+      "find": "id: 'clunes-post-rail'",
+      "replace": "id: 'paddock-post-rail'"
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "content/projects.ts",
+      "find": "town: 'Daylesford', ",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "content/projects.ts",
+      "find": "id: 'daylesford-picket'",
+      "replace": "id: 'cottage-picket'"
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "content/projects.ts",
+      "find": "town: 'Smythesdale', ",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "content/projects.ts",
+      "find": "id: 'smythesdale-steel'",
+      "replace": "id: 'shared-boundary-steel'"
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "content/projects.ts",
+      "find": "town: 'Bacchus Marsh', ",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "content/projects.ts",
+      "find": "id: 'bacchus-marsh-tubular'",
+      "replace": "id: 'corner-block-tubular'"
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "content/projects.ts",
+      "find": "town: 'Beaufort', ",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "content/projects.ts",
+      "find": "id: 'beaufort-pool-tubular'",
+      "replace": "id: 'farmhouse-pool-tubular'"
+    }
+  ]
+}

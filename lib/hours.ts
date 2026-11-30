@@ -11,6 +11,29 @@ export interface OpeningHours {
 }
 const clock = /^([01]\d|2[0-3]):[0-5]\d$/;
 const minutes = (value: string) => Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
+
+export function parseOpeningHours(schedule: string): OpeningHours[] {
+  if (!schedule) return [];
+
+  const abbreviations = DAYS.map(day => day.slice(0, 2));
+  const hours: OpeningHours[] = DAYS.map(day => ({ day }));
+  for (const interval of schedule.split('; ')) {
+    const [days, times] = interval.split(' ');
+    const [first, last = first] = days.split('-');
+    const start = abbreviations.indexOf(first);
+    const end = abbreviations.indexOf(last);
+    const [opens, closes] = (times ?? '').split('–');
+    if (start < 0 || end < start || !opens || !closes) throw new Error(`hours: invalid interval ${interval}`);
+    for (const entry of hours.slice(start, end + 1)) {
+      if (entry.opens) throw new Error(`hours: duplicate interval for ${entry.day}`);
+      entry.opens = opens;
+      entry.closes = closes;
+    }
+  }
+  validateHours(hours);
+  return hours;
+}
+
 export function displayClock(value: string): string {
   const hours = Number(value.slice(0, 2));
   const minute = value.slice(3);

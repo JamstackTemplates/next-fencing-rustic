@@ -4,7 +4,7 @@ export function BrandIron({ className }: { className?: string }) {
   return <svg aria-hidden="true" className={className} viewBox="0 0 56 56" fill="none">
     <path d="M5 10 16 4h25l10 7v34l-10 7H15L5 44Z" stroke="currentColor" strokeWidth="2"/>
     <path d="M9 13 18 8h21l8 5v29l-8 6H17l-8-6Z" stroke="currentColor" strokeWidth=".7"/>
-    <path d="M14 17h9m-4.5 0v22M14 39h9m8-22v22m10-22v22m-10-11h10m-13 2-4 4m2-11c-6-4-6 5 1 10l2 2" stroke="currentColor" strokeWidth="2" strokeLinecap="square"/>
+    <path d="M14 24h28m-28 10h28M17 39V19l3-3 3 3v20m2 0V19l3-3 3 3v20m2 0V19l3-3 3 3v20" stroke="currentColor" strokeWidth="2" strokeLinecap="square"/>
   </svg>;
 }
 
